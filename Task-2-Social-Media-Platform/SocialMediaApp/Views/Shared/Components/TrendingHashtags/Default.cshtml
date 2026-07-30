@@ -1,0 +1,23 @@
+@model List<SocialMediaApp.ViewComponents.TrendingHashtag>
+
+<div class="card shadow-sm sidebar-widget mb-3">
+    <div class="card-body">
+        <h6 class="mb-3"><i class="bi bi-hash text-primary me-1"></i>Trending Hashtags</h6>
+
+        @if (!Model.Any())
+        {
+            <p class="text-muted small mb-0">No hashtags trending yet. Try adding #tags to your posts!</p>
+        }
+        else
+        {
+            <div class="d-flex flex-wrap gap-2">
+                @foreach (var h in Model)
+                {
+                    <a asp-controller="Hashtag" asp-action="Index" asp-route-tag="@h.Tag" class="hashtag-chip">
+                        #@h.Tag <span class="hashtag-count">@h.Count</span>
+                    </a>
+                }
+            </div>
+        }
+    </div>
+</div>

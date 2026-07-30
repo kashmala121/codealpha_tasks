@@ -1,0 +1,100 @@
+@model PostViewModel
+@{
+    ViewData["Title"] = "Post";
+}
+
+<div class="row">
+    <div class="col-lg-7 mx-auto">
+        @await Html.PartialAsync("_PostCard", Model)
+
+        <div class="card shadow-sm">
+            <div class="card-body">
+                <h6 class="mb-3"><i class="bi bi-chat-left-text me-1"></i>Comments (@Model.CommentCount)</h6>
+
+                @if (User.Identity?.IsAuthenticated == true)
+                {
+                    <form asp-controller="Comment" asp-action="Add" method="post" class="d-flex mb-4">
+                        <input type="hidden" name="postId" value="@Model.Id" />
+                        <img src="/images/default-avatar.svg" class="rounded-circle post-avatar me-2" alt="avatar" />
+                        <input type="text" name="content" class="form-control me-2" maxlength="500" placeholder="Write a comment..." required />
+                        <button type="submit" class="btn btn-primary"><i class="bi bi-send"></i></button>
+                    </form>
+                }
+                else
+                {
+                    <div class="alert alert-light border small">
+                        <a asp-controller="Account" asp-action="Login">Login</a> to leave a comment.
+                    </div>
+                }
+
+                @if (!Model.Comments.Any())
+                {
+                    <p class="text-muted text-center py-3">No comments yet. Be the first to comment!</p>
+                }
+                else
+                {
+                    foreach (var comment in Model.Comments)
+                    {
+                        <div class="d-flex mb-3 comment-item" id="comment-@comment.Id">
+                            <a asp-controller="Profile" asp-action="Index" asp-route-userName="@comment.UserName">
+                                <img src="@(string.IsNullOrEmpty(comment.ProfilePicturePath) ? "/images/default-avatar.svg" : comment.ProfilePicturePath)"
+                                     class="rounded-circle post-avatar me-2" alt="@comment.UserName" />
+                            </a>
+                            <div class="flex-grow-1">
+                                <div class="comment-bubble bg-light rounded p-2 position-relative">
+                                    <div class="d-flex justify-content-between align-items-start">
+                                        <a asp-controller="Profile" asp-action="Index" asp-route-userName="@comment.UserName" class="fw-semibold text-decoration-none text-dark small">
+                                            @comment.UserName
+                                        </a>
+                                        @if (comment.IsOwnComment)
+                                        {
+                                            <div class="dropdown">
+                                                <button class="btn btn-sm btn-link text-muted p-0" data-bs-toggle="dropdown"><i class="bi bi-three-dots"></i></button>
+                                                <ul class="dropdown-menu dropdown-menu-end">
+                                                    <li>
+                                                        <button class="dropdown-item" type="button" onclick="toggleEditComment(@comment.Id)">
+                                                            <i class="bi bi-pencil me-2"></i>Edit
+                                                        </button>
+                                                    </li>
+                                                    <li>
+                                                        <form asp-controller="Comment" asp-action="Delete" asp-route-id="@comment.Id" method="post" onsubmit="return confirm('Delete this comment?');">
+                                                            <button type="submit" class="dropdown-item text-danger"><i class="bi bi-trash me-2"></i>Delete</button>
+                                                        </form>
+                                                    </li>
+                                                </ul>
+                                            </div>
+                                        }
+                                    </div>
+                                    <p class="mb-0 comment-text" id="comment-text-@comment.Id">@comment.Content</p>
+
+                                    <form asp-controller="Comment" asp-action="Edit" method="post" class="d-none mt-2" id="comment-edit-form-@comment.Id">
+                                        <input type="hidden" name="id" value="@comment.Id" />
+                                        <textarea name="content" class="form-control form-control-sm mb-2" maxlength="500">@comment.Content</textarea>
+                                        <button type="submit" class="btn btn-sm btn-primary">Save</button>
+                                        <button type="button" class="btn btn-sm btn-outline-secondary" onclick="toggleEditComment(@comment.Id)">Cancel</button>
+                                    </form>
+                                </div>
+                                <div class="text-muted small mt-1">
+                                    @comment.CreatedAt.ToString("MMM dd, yyyy HH:mm")
+                                    @if (comment.UpdatedAt != null)
+                                    {
+                                        <span>(edited)</span>
+                                    }
+                                </div>
+                            </div>
+                        </div>
+                    }
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        function toggleEditComment(id) {
+            document.getElementById('comment-text-' + id).classList.toggle('d-none');
+            document.getElementById('comment-edit-form-' + id).classList.toggle('d-none');
+        }
+    </script>
+}

@@ -1,0 +1,32 @@
+@model List<SocialMediaApp.ViewComponents.SuggestedUser>
+
+<div class="card shadow-sm sidebar-widget mb-3">
+    <div class="card-body">
+        <h6 class="mb-3"><i class="bi bi-person-lines-fill text-primary me-1"></i>Suggested for You</h6>
+
+        @if (!Model.Any())
+        {
+            <p class="text-muted small mb-0">No suggestions right now — you're following everyone!</p>
+        }
+        else
+        {
+            foreach (var u in Model)
+            {
+                <div class="d-flex align-items-center justify-content-between mb-3 suggested-user-item">
+                    <a asp-controller="Profile" asp-action="Index" asp-route-userName="@u.UserName" class="d-flex align-items-center text-decoration-none text-dark flex-grow-1 me-2">
+                        <img src="@(string.IsNullOrEmpty(u.ProfilePicturePath) ? "/images/default-avatar.svg" : u.ProfilePicturePath)"
+                             class="rounded-circle suggested-avatar me-2" alt="@u.UserName" />
+                        <span>
+                            <span class="d-block fw-semibold small">@u.FullName</span>
+                            <span class="d-block text-muted" style="font-size: .75rem;">@@@u.UserName &middot; @u.FollowersCount followers</span>
+                        </span>
+                    </a>
+                    <form asp-controller="Follow" asp-action="Toggle" method="post">
+                        <input type="hidden" name="targetUserId" value="@u.UserId" />
+                        <button type="submit" class="btn btn-sm btn-outline-primary">Follow</button>
+                    </form>
+                </div>
+            }
+        }
+    </div>
+</div>

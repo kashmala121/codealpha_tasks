@@ -1,0 +1,64 @@
+@model EditProfileViewModel
+@{
+    ViewData["Title"] = "Edit Profile";
+}
+
+<div class="row">
+    <div class="col-lg-6 mx-auto">
+        <div class="card shadow-sm mt-4">
+            <div class="card-body p-4">
+                <h4 class="mb-4"><i class="bi bi-pencil-square text-primary"></i> Edit Profile</h4>
+
+                <form asp-controller="Profile" asp-action="Edit" method="post" enctype="multipart/form-data">
+                    <div asp-validation-summary="ModelOnly" class="text-danger mb-2"></div>
+
+                    <div class="text-center mb-3">
+                        <img id="avatarPreview"
+                             src="@(string.IsNullOrEmpty(Model.ExistingProfilePicturePath) ? "/images/default-avatar.svg" : Model.ExistingProfilePicturePath)"
+                             class="rounded-circle profile-avatar-lg border" alt="Current profile picture" />
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="ProfilePicture" class="form-label"></label>
+                        <input asp-for="ProfilePicture" class="form-control" type="file" accept="image/*" onchange="previewAvatar(this)" />
+                        <span asp-validation-for="ProfilePicture" class="text-danger small"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="FullName" class="form-label"></label>
+                        <input asp-for="FullName" class="form-control" />
+                        <span asp-validation-for="FullName" class="text-danger small"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="Bio" class="form-label"></label>
+                        <textarea asp-for="Bio" class="form-control" rows="3" maxlength="500" placeholder="Tell people about yourself..."></textarea>
+                        <span asp-validation-for="Bio" class="text-danger small"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="Location" class="form-label"></label>
+                        <input asp-for="Location" class="form-control" placeholder="City, Country" />
+                        <span asp-validation-for="Location" class="text-danger small"></span>
+                    </div>
+
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-primary"><i class="bi bi-check-lg me-1"></i>Save Changes</button>
+                        <a class="btn btn-outline-secondary" asp-controller="Profile" asp-action="Index">Cancel</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+    <script>
+        function previewAvatar(input) {
+            if (input.files && input.files[0]) {
+                document.getElementById('avatarPreview').src = URL.createObjectURL(input.files[0]);
+            }
+        }
+    </script>
+}

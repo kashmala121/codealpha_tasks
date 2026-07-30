@@ -1,0 +1,55 @@
+@model SocialMediaApp.ViewComponents.NotificationBellData
+
+<li class="nav-item dropdown notification-bell-wrapper">
+    <a class="nav-link position-relative" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+        <i class="bi bi-bell-fill fs-5"></i>
+        @if (Model.UnreadCount > 0)
+        {
+            <span class="badge rounded-pill bg-danger notification-badge">
+                @(Model.UnreadCount > 9 ? "9+" : Model.UnreadCount.ToString())
+            </span>
+        }
+    </a>
+    <ul class="dropdown-menu dropdown-menu-end notification-dropdown shadow-lg">
+        <li class="d-flex justify-content-between align-items-center px-3 py-2">
+            <span class="fw-semibold">Notifications</span>
+            <a asp-controller="Notification" asp-action="Index" class="small text-decoration-none">View all</a>
+        </li>
+        <li><hr class="dropdown-divider m-0" /></li>
+
+        @if (!Model.Notifications.Any())
+        {
+            <li class="text-center text-muted py-4 small">
+                <i class="bi bi-bell-slash fs-3 d-block mb-1"></i>
+                No notifications yet
+            </li>
+        }
+        else
+        {
+            foreach (var n in Model.Notifications)
+            {
+                string icon = n.Type switch
+                {
+                    NotificationType.Follow => "bi-person-plus-fill text-primary",
+                    NotificationType.Like => "bi-heart-fill text-danger",
+                    NotificationType.Comment => "bi-chat-left-text-fill text-info",
+                    NotificationType.NewPost => "bi-file-earmark-post-fill text-success",
+                    _ => "bi-bell-fill text-secondary"
+                };
+
+                <li>
+                    <a class="dropdown-item notification-item d-flex align-items-start gap-2 py-2 @(!n.IsRead ? "notification-unread" : "")"
+                       href="@(n.PostId != null ? Url.Action("Details", "Post", new { id = n.PostId }) : Url.Action("Index", "Profile", new { userName = n.Actor?.UserName }))">
+                        <img src="@(string.IsNullOrEmpty(n.Actor?.Profile?.ProfilePicturePath) ? "/images/default-avatar.svg" : n.Actor!.Profile!.ProfilePicturePath)"
+                             class="rounded-circle notification-avatar" alt="@n.Actor?.UserName" />
+                        <span>
+                            <i class="bi @icon me-1"></i>
+                            <span class="small">@n.Message</span>
+                            <span class="d-block text-muted" style="font-size: .72rem;">@n.CreatedAt.ToString("MMM dd, HH:mm")</span>
+                        </span>
+                    </a>
+                </li>
+            }
+        }
+    </ul>
+</li>

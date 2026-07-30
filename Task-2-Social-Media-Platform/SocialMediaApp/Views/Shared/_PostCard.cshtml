@@ -1,0 +1,93 @@
+@model PostViewModel
+
+@functions {
+    public string RenderContentHtml(string content)
+    {
+        var encoded = System.Net.WebUtility.HtmlEncode(content);
+        return System.Text.RegularExpressions.Regex.Replace(encoded, @"#(\w+)", m =>
+            $"<a href='/Hashtag/Index?tag={m.Groups[1].Value}' class='hashtag-link'>#{m.Groups[1].Value}</a>");
+    }
+}
+
+<div class="card post-card shadow-sm mb-3">
+    <div class="card-body">
+        <div class="d-flex justify-content-between align-items-start">
+            <div class="d-flex align-items-center mb-2">
+                <a asp-controller="Profile" asp-action="Index" asp-route-userName="@Model.UserName">
+                    <img src="@(string.IsNullOrEmpty(Model.ProfilePicturePath) ? "/images/default-avatar.svg" : Model.ProfilePicturePath)"
+                         class="rounded-circle post-avatar me-2" alt="@Model.UserName" />
+                </a>
+                <div>
+                    <a asp-controller="Profile" asp-action="Index" asp-route-userName="@Model.UserName" class="fw-semibold text-decoration-none text-dark">
+                        @Model.FullName
+                    </a>
+                    <div class="text-muted small">
+                        @@@Model.UserName &middot; <span title="@Model.CreatedAt.ToString("f")">@Model.CreatedAt.ToString("MMM dd, yyyy HH:mm")</span>
+                        @if (Model.UpdatedAt != null)
+                        {
+                            <span class="badge bg-light text-secondary border ms-1">edited</span>
+                        }
+                    </div>
+                </div>
+            </div>
+            @if (Model.IsOwnPost)
+            {
+                <div class="dropdown">
+                    <button class="btn btn-sm btn-link text-muted" data-bs-toggle="dropdown"><i class="bi bi-three-dots"></i></button>
+                    <ul class="dropdown-menu dropdown-menu-end">
+                        <li><a class="dropdown-item" asp-controller="Post" asp-action="Edit" asp-route-id="@Model.Id"><i class="bi bi-pencil me-2"></i>Edit</a></li>
+                        <li>
+                            <form asp-controller="Post" asp-action="Delete" asp-route-id="@Model.Id" method="post" onsubmit="return confirm('Delete this post permanently?');">
+                                <button type="submit" class="dropdown-item text-danger"><i class="bi bi-trash me-2"></i>Delete</button>
+                            </form>
+                        </li>
+                    </ul>
+                </div>
+            }
+        </div>
+
+        <p class="post-content mb-2">@Html.Raw(RenderContentHtml(Model.Content))</p>
+
+        @if (!string.IsNullOrEmpty(Model.ImagePath))
+        {
+            <img src="@Model.ImagePath" class="img-fluid rounded post-image mb-2" alt="Post image"
+                 onclick="openImageModal('@Model.ImagePath')" role="button" />
+        }
+
+        <div class="d-flex align-items-center justify-content-between border-top pt-2 mt-2 post-actions-row">
+            <div class="d-flex align-items-center post-actions-row">
+                <form asp-controller="Like" asp-action="Toggle" method="post">
+                    <input type="hidden" name="postId" value="@Model.Id" />
+                    <input type="hidden" name="returnUrl" value="@Context.Request.Path@Context.Request.QueryString" />
+                    <button type="submit" class="btn btn-sm post-action-btn @(Model.IsLikedByCurrentUser ? "btn-like-active" : "btn-like")">
+                        <i class="bi @(Model.IsLikedByCurrentUser ? "bi-heart-fill" : "bi-heart")"></i>
+                        <span class="ms-1">Like</span>
+                        <span class="ms-1 fw-semibold">@Model.LikeCount</span>
+                    </button>
+                </form>
+                <a class="btn btn-sm post-action-btn btn-comment" asp-controller="Post" asp-action="Details" asp-route-id="@Model.Id">
+                    <i class="bi bi-chat-left-text"></i>
+                    <span class="ms-1">Comment</span>
+                    <span class="ms-1 fw-semibold">@Model.CommentCount</span>
+                </a>
+            </div>
+            <div class="d-flex align-items-center gap-2">
+                @if (User.Identity?.IsAuthenticated == true)
+                {
+                    <form asp-controller="SavedPost" asp-action="Toggle" method="post">
+                        <input type="hidden" name="postId" value="@Model.Id" />
+                        <input type="hidden" name="returnUrl" value="@Context.Request.Path@Context.Request.QueryString" />
+                        <button type="submit" class="btn btn-sm post-action-btn post-action-icon-btn" title="@(Model.IsSavedByCurrentUser ? "Unsave" : "Save")">
+                            <i class="bi @(Model.IsSavedByCurrentUser ? "bi-bookmark-fill text-primary" : "bi-bookmark")"></i>
+                        </button>
+                    </form>
+                }
+                <button type="button" class="btn btn-sm post-action-btn post-action-icon-btn"
+                        title="Share"
+                        onclick="sharePost('@Url.Action("Details", "Post", new { id = Model.Id }, Context.Request.Scheme)')">
+                    <i class="bi bi-share"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>

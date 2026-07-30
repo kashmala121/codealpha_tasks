@@ -1,0 +1,8 @@
+bin/
+obj/
+.vs/
+*.user
+wwwroot/images/profiles/*
+!wwwroot/images/profiles/.gitkeep
+wwwroot/images/posts/*
+!wwwroot/images/posts/.gitkeep

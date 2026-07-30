@@ -1,0 +1,11 @@
+@model List<PostViewModel>
+
+@foreach (var post in Model)
+{
+    @await Html.PartialAsync("_PostCard", post)
+}
+
+@if ((bool)(ViewBag.HasMore ?? false))
+{
+    <div class="infinite-scroll-sentinel" data-next-page="@ViewBag.NextPage"></div>
+}

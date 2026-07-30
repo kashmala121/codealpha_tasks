@@ -1,0 +1,30 @@
+@model UserListItemViewModel
+
+<div class="d-flex align-items-center justify-content-between p-3 border-bottom user-list-item">
+    <div class="d-flex align-items-center">
+        <a asp-controller="Profile" asp-action="Index" asp-route-userName="@Model.UserName">
+            <img src="@(string.IsNullOrEmpty(Model.ProfilePicturePath) ? "/images/default-avatar.svg" : Model.ProfilePicturePath)"
+                 class="rounded-circle post-avatar me-3" alt="@Model.UserName" />
+        </a>
+        <div>
+            <a asp-controller="Profile" asp-action="Index" asp-route-userName="@Model.UserName" class="fw-semibold text-decoration-none text-dark d-block">
+                @Model.FullName
+            </a>
+            <span class="text-muted small">@@@Model.UserName</span>
+            @if (!string.IsNullOrEmpty(Model.Bio))
+            {
+                <div class="text-muted small text-truncate" style="max-width: 300px;">@Model.Bio</div>
+            }
+        </div>
+    </div>
+
+    @if (!Model.IsCurrentUser && User.Identity?.IsAuthenticated == true)
+    {
+        <form asp-controller="Follow" asp-action="Toggle" method="post">
+            <input type="hidden" name="targetUserId" value="@Model.UserId" />
+            <button type="submit" class="btn btn-sm @(Model.IsFollowedByCurrentUser ? "btn-secondary" : "btn-primary")">
+                @(Model.IsFollowedByCurrentUser ? "Following" : "Follow")
+            </button>
+        </form>
+    }
+</div>
