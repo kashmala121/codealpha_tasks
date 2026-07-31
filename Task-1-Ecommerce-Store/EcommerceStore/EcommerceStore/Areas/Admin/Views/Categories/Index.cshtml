@@ -1,0 +1,37 @@
+@model List<EcommerceStore.Models.Category>
+@{
+    ViewData["Title"] = "Manage Categories";
+}
+
+<div class="d-flex justify-content-end mb-3">
+    <a asp-area="Admin" asp-controller="Categories" asp-action="Create" class="btn btn-dark btn-sm"><i class="bi bi-plus-lg me-1"></i>Add Category</a>
+</div>
+
+<div class="admin-panel">
+    <div class="table-responsive">
+        <table class="table align-middle">
+            <thead><tr><th>Name</th><th>Description</th><th>Products</th><th>Status</th><th></th></tr></thead>
+            <tbody>
+                @foreach (var c in Model)
+                {
+                    <tr>
+                        <td class="fw-semibold">@c.Name</td>
+                        <td class="text-muted small">@c.Description</td>
+                        <td>@c.Products.Count</td>
+                        <td>
+                            @if (c.IsActive) { <span class="badge bg-success">Active</span> }
+                            else { <span class="badge bg-secondary">Inactive</span> }
+                        </td>
+                        <td class="text-nowrap">
+                            <a asp-area="Admin" asp-controller="Categories" asp-action="Edit" asp-route-id="@c.CategoryId" class="btn btn-sm btn-outline-dark"><i class="bi bi-pencil"></i></a>
+                            <form asp-area="Admin" asp-controller="Categories" asp-action="Delete" asp-route-id="@c.CategoryId" method="post" class="d-inline"
+                                  onsubmit="return confirm('Delete this category?');">
+                                <button type="submit" class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></button>
+                            </form>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

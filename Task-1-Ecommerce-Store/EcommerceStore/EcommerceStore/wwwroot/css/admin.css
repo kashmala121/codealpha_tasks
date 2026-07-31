@@ -1,0 +1,146 @@
+/* =========================================================
+   Admin Panel — Sidebar + Dashboard styling
+   ========================================================= */
+
+.admin-sidebar {
+  width: 260px;
+  height: 100vh;
+  background: var(--lc-dark, #14171f);
+  color: #fff;
+  position: fixed;
+  top: 0;
+  left: 0;
+  padding: 1.5rem 1rem;
+  overflow-y: auto;
+  z-index: 100;
+}
+
+.admin-content {
+  margin-left: 260px;
+  width: calc(100% - 260px);
+}
+
+.admin-brand {
+  color: #fff;
+  font-weight: 800;
+  font-size: 1.25rem;
+  text-decoration: none;
+  display: block;
+  padding: 0.5rem;
+}
+
+.admin-brand span { color: var(--lc-accent, #c9a15a); }
+.admin-brand small { display: block; font-size: 0.7rem; color: rgba(255,255,255,0.5); font-weight: 400; }
+
+.admin-sidebar .nav-link {
+  color: rgba(255, 255, 255, 0.75);
+  padding: 0.65rem 0.9rem;
+  border-radius: 8px;
+  margin-bottom: 0.25rem;
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+
+.admin-sidebar .nav-link i { width: 20px; display: inline-block; }
+
+.admin-sidebar .nav-link:hover,
+.admin-sidebar .nav-link.active {
+  background: rgba(201, 161, 90, 0.15);
+  color: var(--lc-accent, #c9a15a);
+}
+
+.admin-content {
+  background: #f5f6fa;
+  min-height: 100vh;
+}
+
+.admin-topbar {
+  background: #fff;
+  padding: 1rem 1.75rem;
+  border-bottom: 1px solid #eaeaea;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+@media (max-width: 991px) {
+  .admin-sidebar {
+    position: static;
+    width: 100%;
+    height: auto;
+  }
+  .admin-content {
+    margin-left: 0;
+    width: 100%;
+  }
+}
+
+/* ---------------- Stat cards ---------------- */
+.stat-card {
+  background: #fff;
+  border-radius: 14px;
+  padding: 1.5rem;
+  box-shadow: 0 4px 16px rgba(20, 23, 31, 0.06);
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  transition: transform 0.2s ease;
+  height: 100%;
+}
+
+.stat-card:hover { transform: translateY(-3px); }
+
+.stat-card .icon-box {
+  width: 52px;
+  height: 52px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+  flex-shrink: 0;
+}
+
+.stat-card .stat-value {
+  font-size: 1.5rem;
+  font-weight: 800;
+  margin: 0;
+}
+
+.stat-card .stat-label {
+  color: #6b7280;
+  font-size: 0.85rem;
+  margin: 0;
+}
+
+.icon-box.bg-primary-soft { background: rgba(13, 110, 253, 0.1); color: #0d6efd; }
+.icon-box.bg-success-soft { background: rgba(25, 135, 84, 0.1); color: #198754; }
+.icon-box.bg-warning-soft { background: rgba(201, 161, 90, 0.15); color: #c9a15a; }
+.icon-box.bg-danger-soft { background: rgba(220, 53, 69, 0.1); color: #dc3545; }
+.icon-box.bg-info-soft { background: rgba(13, 202, 240, 0.1); color: #0dcaf0; }
+
+/* ---------------- Panel/table card ---------------- */
+.admin-panel {
+  background: #fff;
+  border-radius: 14px;
+  padding: 1.5rem;
+  box-shadow: 0 4px 16px rgba(20, 23, 31, 0.06);
+}
+
+.admin-panel table th {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  color: #6b7280;
+  letter-spacing: 0.03em;
+  border-bottom-width: 1px;
+}
+
+.thumb-sm {
+  width: 44px;
+  height: 44px;
+  object-fit: cover;
+  border-radius: 8px;
+}

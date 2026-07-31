@@ -1,0 +1,388 @@
+/* =========================================================
+   Luxe Cart — Custom Theme
+   Premium color palette, typography, and motion on top of Bootstrap 5
+   ========================================================= */
+
+:root {
+  --lc-dark: #14171f;
+  --lc-dark-soft: #1e2230;
+  --lc-accent: #c9a15a;      /* warm gold accent */
+  --lc-accent-hover: #e0b96e;
+  --lc-bg: #faf9f7;
+  --lc-text-muted: #6b7280;
+  --lc-radius: 14px;
+  --lc-shadow: 0 8px 24px rgba(20, 23, 31, 0.08);
+  --lc-shadow-hover: 0 16px 36px rgba(20, 23, 31, 0.14);
+  --lc-transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+body {
+  background-color: var(--lc-bg);
+  font-family: "Segoe UI", "Poppins", -apple-system, BlinkMacSystemFont, sans-serif;
+  color: #1f2430;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+main {
+  flex: 1 0 auto;
+}
+
+.footer-luxe {
+  flex-shrink: 0;
+  position: relative;
+  z-index: 1;
+  isolation: isolate;
+}
+
+h1, h2, h3, h4, h5, .fw-bold {
+  letter-spacing: -0.02em;
+}
+
+a {
+  transition: var(--lc-transition);
+}
+
+/* ---------------- Navbar ---------------- */
+.navbar-luxe {
+  background-color: var(--lc-dark) !important;
+  padding-top: 0.9rem;
+  padding-bottom: 0.9rem;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.15);
+}
+
+.navbar-luxe .navbar-brand {
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: #fff !important;
+}
+
+.navbar-luxe .navbar-brand span {
+  color: var(--lc-accent);
+}
+
+.navbar-luxe .nav-link {
+  color: rgba(255, 255, 255, 0.85) !important;
+  font-weight: 500;
+  margin: 0 0.35rem;
+  position: relative;
+}
+
+.navbar-luxe .nav-link:hover {
+  color: #fff !important;
+}
+
+.navbar-luxe .nav-link.active::after {
+  content: "";
+  position: absolute;
+  left: 0.5rem;
+  right: 0.5rem;
+  bottom: -4px;
+  height: 2px;
+  background: var(--lc-accent);
+  border-radius: 2px;
+}
+
+.btn-accent {
+  background-color: var(--lc-accent);
+  border-color: var(--lc-accent);
+  color: #14171f;
+  font-weight: 600;
+  transition: var(--lc-transition);
+}
+
+.btn-accent:hover {
+  background-color: var(--lc-accent-hover);
+  border-color: var(--lc-accent-hover);
+  color: #14171f;
+  transform: translateY(-1px);
+}
+
+/* ---------------- Hero ---------------- */
+.hero-section {
+  background: linear-gradient(135deg, var(--lc-dark) 0%, var(--lc-dark-soft) 100%);
+  border-radius: var(--lc-radius);
+  color: #fff;
+  padding: 5rem 2rem;
+  position: relative;
+  overflow: hidden;
+  animation: fadeInUp 0.6s ease;
+}
+
+.hero-section::before {
+  content: "";
+  position: absolute;
+  top: -80px;
+  right: -80px;
+  width: 300px;
+  height: 300px;
+  background: radial-gradient(circle, rgba(201, 161, 90, 0.25) 0%, transparent 70%);
+  border-radius: 50%;
+}
+
+.hero-section h1 {
+  font-size: clamp(2.2rem, 5vw, 3.5rem);
+  font-weight: 800;
+}
+
+.hero-section p.lead {
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 1.15rem;
+}
+
+.hero-badge {
+  display: inline-block;
+  background: rgba(201, 161, 90, 0.15);
+  color: var(--lc-accent);
+  border: 1px solid rgba(201, 161, 90, 0.4);
+  padding: 0.35rem 1rem;
+  border-radius: 50px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+}
+
+/* ---------------- Section headings ---------------- */
+.section-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 1.75rem;
+}
+
+.section-heading h2 {
+  font-weight: 700;
+  font-size: 1.75rem;
+  margin: 0;
+}
+
+.section-heading .view-all {
+  font-weight: 600;
+  color: var(--lc-dark);
+  font-size: 0.95rem;
+  white-space: nowrap;
+}
+
+.section-heading .view-all:hover {
+  color: var(--lc-accent-hover);
+}
+
+/* ---------------- Cards (category & product) ---------------- */
+.card-luxe {
+  border: none;
+  border-radius: var(--lc-radius);
+  box-shadow: var(--lc-shadow);
+  transition: var(--lc-transition);
+  overflow: hidden;
+  height: 100%;
+}
+
+.card-luxe:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--lc-shadow-hover);
+}
+
+.card-luxe .card-img-top {
+  height: 200px;
+  object-fit: cover;
+  background: #eee;
+}
+
+.category-card {
+  border: none;
+  border-radius: var(--lc-radius);
+  background: #fff;
+  box-shadow: var(--lc-shadow);
+  padding: 1.75rem;
+  transition: var(--lc-transition);
+  height: 100%;
+  position: relative;
+}
+
+.category-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--lc-shadow-hover);
+  border-color: transparent;
+}
+
+.category-card .cat-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 12px;
+  background: rgba(201, 161, 90, 0.12);
+  color: var(--lc-accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+  margin-bottom: 1rem;
+}
+
+.product-price {
+  font-weight: 700;
+  color: var(--lc-dark);
+  font-size: 1.1rem;
+}
+
+.product-price .strike {
+  color: var(--lc-text-muted);
+  text-decoration: line-through;
+  font-weight: 400;
+  font-size: 0.9rem;
+  margin-left: 0.4rem;
+}
+
+.badge-luxe {
+  background: var(--lc-accent);
+  color: var(--lc-dark);
+  font-weight: 600;
+  font-size: 0.7rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 0.3rem 0.6rem;
+  border-radius: 6px;
+}
+
+/* ---------------- Testimonials ---------------- */
+.testimonial-card {
+  border-radius: var(--lc-radius);
+  background: #fff;
+  box-shadow: var(--lc-shadow);
+  padding: 1.75rem;
+  height: 100%;
+}
+
+.testimonial-card .stars {
+  color: var(--lc-accent);
+  letter-spacing: 2px;
+}
+
+/* ---------------- Newsletter ---------------- */
+.newsletter-section {
+  background: linear-gradient(135deg, var(--lc-dark) 0%, var(--lc-dark-soft) 100%);
+  border-radius: var(--lc-radius);
+  color: #fff;
+  padding: 3rem 2rem;
+  text-align: center;
+}
+
+.newsletter-section input.form-control {
+  border-radius: 50px;
+  padding: 0.75rem 1.25rem;
+  border: none;
+}
+
+.newsletter-section button {
+  border-radius: 50px;
+  padding: 0.75rem 1.75rem;
+}
+
+/* ---------------- Footer ---------------- */
+.footer-luxe {
+  background: var(--lc-dark);
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.footer-luxe h5 {
+  color: #fff;
+  font-weight: 700;
+  margin-bottom: 1.1rem;
+}
+
+.footer-luxe a {
+  color: rgba(255, 255, 255, 0.65);
+  text-decoration: none;
+  display: block;
+  margin-bottom: 0.5rem;
+  font-size: 0.92rem;
+}
+
+.footer-luxe a:hover {
+  color: var(--lc-accent);
+  padding-left: 4px;
+}
+
+.footer-luxe .social-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 0.5rem;
+  color: #fff;
+}
+
+.footer-luxe .social-icon:hover {
+  background: var(--lc-accent);
+  color: var(--lc-dark);
+}
+
+.footer-bottom {
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  padding-top: 1.25rem;
+  margin-top: 2rem;
+  font-size: 0.85rem;
+}
+
+/* ---------------- Buttons ---------------- */
+.btn-dark {
+  background-color: var(--lc-dark);
+  border-color: var(--lc-dark);
+  transition: var(--lc-transition);
+}
+
+.btn-dark:hover {
+  background-color: #000;
+  transform: translateY(-1px);
+}
+
+/* ---------------- Forms (auth pages etc.) ---------------- */
+.card.shadow-sm {
+  border-radius: var(--lc-radius) !important;
+}
+
+.form-control:focus {
+  border-color: var(--lc-accent);
+  box-shadow: 0 0 0 0.2rem rgba(201, 161, 90, 0.2);
+}
+
+/* ---------------- Animations ---------------- */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.fade-in-up {
+  animation: fadeInUp 0.5s ease both;
+}
+
+.fade-in-up.delay-1 { animation-delay: 0.08s; }
+.fade-in-up.delay-2 { animation-delay: 0.16s; }
+.fade-in-up.delay-3 { animation-delay: 0.24s; }
+
+/* ---------------- Loading spinner (used by cart/AJAX later) ---------------- */
+.lc-spinner {
+  width: 2.25rem;
+  height: 2.25rem;
+  border: 3px solid rgba(201, 161, 90, 0.25);
+  border-top-color: var(--lc-accent);
+  border-radius: 50%;
+  animation: lc-spin 0.7s linear infinite;
+  margin: 2rem auto;
+}
+
+@keyframes lc-spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ---------------- Responsive tweaks ---------------- */
+@media (max-width: 768px) {
+  .hero-section { padding: 3rem 1.25rem; text-align: center; }
+  .section-heading { flex-direction: column; align-items: flex-start; gap: 0.4rem; }
+}

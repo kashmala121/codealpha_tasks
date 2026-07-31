@@ -1,0 +1,43 @@
+@model List<EcommerceStore.Models.ApplicationUser>
+@{
+    ViewData["Title"] = "Manage Users";
+    var userRoles = ViewBag.UserRoles as Dictionary<string, IList<string>> ?? new();
+    var orderCounts = ViewBag.OrderCounts as Dictionary<string, int> ?? new();
+}
+
+<div class="admin-panel">
+    <div class="table-responsive">
+        <table class="table align-middle">
+            <thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Orders</th><th>Joined</th><th>Status</th><th></th></tr></thead>
+            <tbody>
+                @foreach (var u in Model)
+                {
+                    var roles = userRoles.ContainsKey(u.Id) ? string.Join(", ", userRoles[u.Id]) : "Customer";
+                    var orderCount = orderCounts.ContainsKey(u.Id) ? orderCounts[u.Id] : 0;
+                    <tr>
+                        <td class="fw-semibold">@u.FullName</td>
+                        <td>@u.Email</td>
+                        <td><span class="badge bg-dark">@roles</span></td>
+                        <td>@orderCount</td>
+                        <td>@u.CreatedOn.ToString("MMM dd, yyyy")</td>
+                        <td>
+                            @if (u.IsActive) { <span class="badge bg-success">Active</span> }
+                            else { <span class="badge bg-secondary">Deactivated</span> }
+                        </td>
+                        <td>
+                            @if (!roles.Contains("Admin"))
+                            {
+                                <form asp-area="Admin" asp-controller="Users" asp-action="ToggleActive" asp-route-id="@u.Id" method="post"
+                                      onsubmit="return confirm('Are you sure?');">
+                                    <button type="submit" class="btn btn-sm @(u.IsActive ? "btn-outline-danger" : "btn-outline-success")">
+                                        @(u.IsActive ? "Deactivate" : "Activate")
+                                    </button>
+                                </form>
+                            }
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

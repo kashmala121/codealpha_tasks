@@ -1,0 +1,111 @@
+@model List<EcommerceStore.Models.Product>
+@{
+    ViewData["Title"] = "Shop";
+    var categories = ViewBag.Categories as List<EcommerceStore.Models.Category> ?? new();
+    int currentPage = ViewBag.CurrentPage;
+    int totalPages = ViewBag.TotalPages;
+    int totalCount = ViewBag.TotalCount;
+}
+
+<nav aria-label="breadcrumb" class="mb-3">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a asp-controller="Home" asp-action="Index">Home</a></li>
+        <li class="breadcrumb-item active">Shop</li>
+    </ol>
+</nav>
+
+<div class="row">
+    <!-- ===== Filters Sidebar ===== -->
+    <div class="col-lg-3 mb-4">
+        <div class="card-luxe p-4">
+            <form asp-controller="Shop" asp-action="Index" method="get">
+                <h5 class="fw-bold mb-3">Search</h5>
+                <div class="input-group mb-4">
+                    <input type="text" name="search" value="@ViewBag.Search" class="form-control" placeholder="Search products..." />
+                    <button class="btn btn-dark" type="submit"><i class="bi bi-search"></i></button>
+                </div>
+
+                <h5 class="fw-bold mb-3">Category</h5>
+                <div class="mb-4">
+                    <div class="form-check">
+                        <input class="form-check-input" type="radio" name="categoryId" value="" id="catAll" @(ViewBag.CategoryId == null ? "checked" : "") onchange="this.form.submit()">
+                        <label class="form-check-label" for="catAll">All Categories</label>
+                    </div>
+                    @foreach (var cat in categories)
+                    {
+                        <div class="form-check">
+                            <input class="form-check-input" type="radio" name="categoryId" value="@cat.CategoryId" id="cat@(cat.CategoryId)" @(ViewBag.CategoryId == cat.CategoryId ? "checked" : "") onchange="this.form.submit()">
+                            <label class="form-check-label" for="cat@(cat.CategoryId)">@cat.Name</label>
+                        </div>
+                    }
+                </div>
+
+                <h5 class="fw-bold mb-3">Price Range</h5>
+                <div class="row g-2 mb-4">
+                    <div class="col-6">
+                        <input type="number" name="minPrice" value="@ViewBag.MinPrice" class="form-control form-control-sm" placeholder="Min" />
+                    </div>
+                    <div class="col-6">
+                        <input type="number" name="maxPrice" value="@ViewBag.MaxPrice" class="form-control form-control-sm" placeholder="Max" />
+                    </div>
+                </div>
+
+                <input type="hidden" name="sort" value="@ViewBag.Sort" />
+                <button type="submit" class="btn btn-accent w-100">Apply Filters</button>
+                <a asp-controller="Shop" asp-action="Index" class="btn btn-outline-secondary w-100 mt-2">Clear Filters</a>
+            </form>
+        </div>
+    </div>
+
+    <!-- ===== Product Grid ===== -->
+    <div class="col-lg-9">
+        <div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center mb-4 gap-2">
+            <span class="text-muted">@totalCount product(s) found</span>
+
+            <form asp-controller="Shop" asp-action="Index" method="get" class="d-flex align-items-center gap-2">
+                <input type="hidden" name="search" value="@ViewBag.Search" />
+                <input type="hidden" name="categoryId" value="@ViewBag.CategoryId" />
+                <label class="text-muted small mb-0">Sort by:</label>
+                <select name="sort" class="form-select form-select-sm" style="width:auto" onchange="this.form.submit()">
+                    <option value="" selected="@(ViewBag.Sort == null)">Newest</option>
+                    <option value="price_low" selected="@(ViewBag.Sort == "price_low")">Price: Low to High</option>
+                    <option value="price_high" selected="@(ViewBag.Sort == "price_high")">Price: High to Low</option>
+                    <option value="name_az" selected="@(ViewBag.Sort == "name_az")">Name: A-Z</option>
+                    <option value="name_za" selected="@(ViewBag.Sort == "name_za")">Name: Z-A</option>
+                </select>
+            </form>
+        </div>
+
+        @if (!Model.Any())
+        {
+            <div class="alert alert-warning">No products match your filters. Try adjusting your search.</div>
+        }
+        else
+        {
+            <div class="row g-4">
+                @foreach (var p in Model)
+                {
+                    <div class="col-md-4">
+                        <partial name="_ProductCard" model="p" />
+                    </div>
+                }
+            </div>
+
+            @if (totalPages > 1)
+            {
+                <nav class="mt-5">
+                    <ul class="pagination justify-content-center">
+                        @for (int i = 1; i <= totalPages; i++)
+                        {
+                            <li class="page-item @(i == currentPage ? "active" : "")">
+                                <a class="page-link" asp-controller="Shop" asp-action="Index"
+                                   asp-route-page="@i" asp-route-search="@ViewBag.Search"
+                                   asp-route-categoryId="@ViewBag.CategoryId" asp-route-sort="@ViewBag.Sort">@i</a>
+                            </li>
+                        }
+                    </ul>
+                </nav>
+            }
+        }
+    </div>
+</div>

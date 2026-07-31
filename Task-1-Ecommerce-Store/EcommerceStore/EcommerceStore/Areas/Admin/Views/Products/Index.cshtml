@@ -1,0 +1,77 @@
+@model List<EcommerceStore.Models.Product>
+@{
+    ViewData["Title"] = "Manage Products";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+    <form method="get" class="d-flex align-items-center gap-2">
+        <input type="text" name="search" value="@ViewBag.Search" class="form-control form-control-sm" placeholder="Search by name or SKU..." style="width:250px" />
+        <button class="btn btn-sm btn-outline-dark" type="submit"><i class="bi bi-search"></i></button>
+        <div class="form-check ms-2">
+            <input class="form-check-input" type="checkbox" name="showInactive" value="true" id="showInactive"
+                   @(ViewBag.ShowInactive ? "checked" : "") onchange="this.form.submit()" />
+            <label class="form-check-label small" for="showInactive">Show removed products</label>
+        </div>
+    </form>
+    <a asp-area="Admin" asp-controller="Products" asp-action="Create" class="btn btn-dark btn-sm"><i class="bi bi-plus-lg me-1"></i>Add Product</a>
+</div>
+
+<div class="admin-panel">
+    <div class="table-responsive">
+        <table class="table align-middle">
+            <thead>
+                <tr>
+                    <th>Image</th><th>Name</th><th>SKU</th><th>Category</th><th>Price</th><th>Stock</th><th>Status</th><th></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var p in Model)
+                {
+                    <tr>
+                        <td><img src="@p.ImageUrl" class="thumb-sm" onerror="this.src='https://placehold.co/44x44'" /></td>
+                        <td class="fw-semibold">@p.Name</td>
+                        <td>@p.SKU</td>
+                        <td>@p.Category?.Name</td>
+                        <td>$@p.Price.ToString("0.00")</td>
+                        <td>
+                            @if (p.StockQuantity <= 5)
+                            {
+                                <span class="text-danger fw-semibold">@p.StockQuantity</span>
+                            }
+                            else
+                            {
+                                @p.StockQuantity
+                            }
+                        </td>
+                        <td>
+                            @if (p.IsActive)
+                            {
+                                <span class="badge bg-success">Active</span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-secondary">Inactive</span>
+                            }
+                        </td>
+                        <td class="text-nowrap">
+                            <a asp-area="Admin" asp-controller="Products" asp-action="Edit" asp-route-id="@p.ProductId" class="btn btn-sm btn-outline-dark"><i class="bi bi-pencil"></i></a>
+                            @if (p.IsActive)
+                            {
+                                <form asp-area="Admin" asp-controller="Products" asp-action="Delete" asp-route-id="@p.ProductId" method="post" class="d-inline"
+                                      onsubmit="return confirm('Remove this product?');">
+                                    <button type="submit" class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></button>
+                                </form>
+                            }
+                            else
+                            {
+                                <form asp-area="Admin" asp-controller="Products" asp-action="Restore" asp-route-id="@p.ProductId" method="post" class="d-inline">
+                                    <button type="submit" class="btn btn-sm btn-outline-success"><i class="bi bi-arrow-counterclockwise"></i> Restore</button>
+                                </form>
+                            }
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

@@ -1,0 +1,49 @@
+@model EcommerceStore.Models.Product
+
+<div class="card-luxe h-100">
+    <div class="position-relative">
+        <a asp-controller="Shop" asp-action="Details" asp-route-slug="@Model.Slug">
+            <img src="@Model.ImageUrl" class="card-img-top" alt="@Model.Name"
+                 onerror="this.onerror=null;this.src='https://placehold.co/400x400/f0ede7/6b7280?text=@Uri.EscapeDataString(Model.Name)'" />
+        </a>
+        <div class="position-absolute top-0 start-0 p-2 d-flex flex-column gap-1">
+            @if (Model.DiscountPercentage.HasValue)
+            {
+                <span class="badge-luxe">-@(Model.DiscountPercentage)%</span>
+            }
+            @if (Model.IsNewArrival)
+            {
+                <span class="badge bg-dark">New</span>
+            }
+        </div>
+        @if (User.Identity != null && User.Identity.IsAuthenticated)
+        {
+            <form asp-controller="Wishlist" asp-action="Add" method="post" class="position-absolute top-0 end-0 p-2">
+                <input type="hidden" name="productId" value="@Model.ProductId" />
+                <button type="submit" class="btn btn-sm btn-light rounded-circle shadow-sm" title="Add to wishlist">
+                    <i class="bi bi-heart"></i>
+                </button>
+            </form>
+        }
+    </div>
+    <div class="p-3 d-flex flex-column">
+        <span class="text-muted small mb-1">@Model.Category?.Name</span>
+        <h6 class="mb-1">
+            <a asp-controller="Shop" asp-action="Details" asp-route-slug="@Model.Slug" class="text-decoration-none text-dark fw-semibold">@Model.Name</a>
+        </h6>
+        <div class="mb-2">
+            <span class="product-price">$@Model.Price.ToString("0.00")</span>
+            @if (Model.CompareAtPrice.HasValue)
+            {
+                <span class="strike">$@Model.CompareAtPrice?.ToString("0.00")</span>
+            }
+        </div>
+        <form asp-controller="Cart" asp-action="Add" method="post" class="mt-auto">
+            <input type="hidden" name="productId" value="@Model.ProductId" />
+            <input type="hidden" name="quantity" value="1" />
+            <button type="submit" class="btn btn-dark btn-sm w-100" @(Model.InStock ? "" : "disabled")>
+                <i class="bi bi-bag-plus me-1"></i>@(Model.InStock ? "Add to Cart" : "Out of Stock")
+            </button>
+        </form>
+    </div>
+</div>

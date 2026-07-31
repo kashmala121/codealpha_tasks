@@ -1,0 +1,53 @@
+@model List<EcommerceStore.Models.Order>
+@{
+    ViewData["Title"] = "Manage Orders";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <form method="get" class="d-flex align-items-center gap-2">
+        <label class="text-muted small mb-0">Filter:</label>
+        <select name="status" class="form-select form-select-sm" style="width:auto" onchange="this.form.submit()">
+            <option value="">All Orders</option>
+            @foreach (var s in Enum.GetValues(typeof(EcommerceStore.Models.OrderStatus)))
+            {
+                <option value="@s" selected="@(ViewBag.StatusFilter?.ToString() == s.ToString())">@s</option>
+            }
+        </select>
+    </form>
+</div>
+
+<div class="admin-panel">
+    <div class="table-responsive">
+        <table class="table align-middle">
+            <thead><tr><th>Order #</th><th>Customer</th><th>Date</th><th>Items</th><th>Total</th><th>Status</th><th></th></tr></thead>
+            <tbody>
+                @foreach (var o in Model)
+                {
+                    <tr>
+                        <td class="fw-semibold">@o.OrderNumber</td>
+                        <td>@o.FullName<br /><span class="text-muted small">@o.Email</span></td>
+                        <td>@o.OrderDate.ToString("MMM dd, yyyy")</td>
+                        <td>@o.OrderItems.Sum(i => i.Quantity)</td>
+                        <td>$@o.GrandTotal.ToString("0.00")</td>
+                        <td>
+                            @{
+                                var badgeClass = o.Status switch
+                                {
+                                    EcommerceStore.Models.OrderStatus.Delivered => "bg-success",
+                                    EcommerceStore.Models.OrderStatus.Cancelled => "bg-danger",
+                                    EcommerceStore.Models.OrderStatus.Shipped => "bg-info",
+                                    EcommerceStore.Models.OrderStatus.Processing => "bg-warning text-dark",
+                                    _ => "bg-secondary"
+                                };
+                            }
+                            <span class="badge @badgeClass">@o.Status</span>
+                        </td>
+                        <td>
+                            <a asp-area="Admin" asp-controller="Orders" asp-action="Details" asp-route-id="@o.OrderId" class="btn btn-sm btn-outline-dark">View</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

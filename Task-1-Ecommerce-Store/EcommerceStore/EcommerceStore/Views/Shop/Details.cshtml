@@ -1,0 +1,82 @@
+@model EcommerceStore.Models.Product
+@{
+    ViewData["Title"] = Model.Name;
+    var related = ViewBag.RelatedProducts as List<EcommerceStore.Models.Product> ?? new();
+}
+
+<nav aria-label="breadcrumb" class="mb-3">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a asp-controller="Home" asp-action="Index">Home</a></li>
+        <li class="breadcrumb-item"><a asp-controller="Shop" asp-action="Index">Shop</a></li>
+        <li class="breadcrumb-item"><a asp-controller="Shop" asp-action="Index" asp-route-categoryId="@Model.CategoryId">@Model.Category?.Name</a></li>
+        <li class="breadcrumb-item active">@Model.Name</li>
+    </ol>
+</nav>
+
+<div class="row g-5">
+    <div class="col-md-6">
+        <img src="@Model.ImageUrl" class="img-fluid rounded-4 shadow-sm w-100" alt="@Model.Name"
+             style="max-height:480px;object-fit:cover;"
+             onerror="this.onerror=null;this.src='https://placehold.co/600x600/f0ede7/6b7280?text=@Uri.EscapeDataString(Model.Name)'" />
+    </div>
+
+    <div class="col-md-6">
+        @if (Model.IsBestSeller) { <span class="badge-luxe me-2">Best Seller</span> }
+        @if (Model.IsNewArrival) { <span class="badge-luxe me-2">New</span> }
+        @if (Model.DiscountPercentage.HasValue) { <span class="badge-luxe">-@(Model.DiscountPercentage)% OFF</span> }
+
+        <h1 class="fw-bold mt-3">@Model.Name</h1>
+        <p class="text-muted">SKU: @Model.SKU &nbsp;|&nbsp; Category: @Model.Category?.Name</p>
+
+        <div class="mb-3">
+            <span class="product-price fs-3">$@Model.Price.ToString("0.00")</span>
+            @if (Model.CompareAtPrice.HasValue)
+            {
+                <span class="strike fs-5">$@Model.CompareAtPrice?.ToString("0.00")</span>
+            }
+        </div>
+
+        <p>@Model.Description</p>
+
+        <p class="mb-4">
+            @if (Model.InStock)
+            {
+                <span class="text-success fw-semibold"><i class="bi bi-check-circle me-1"></i>In Stock (@Model.StockQuantity available)</span>
+            }
+            else
+            {
+                <span class="text-danger fw-semibold"><i class="bi bi-x-circle me-1"></i>Out of Stock</span>
+            }
+        </p>
+
+        @if (Model.InStock)
+        {
+            <form asp-controller="Cart" asp-action="Add" method="post" class="d-flex align-items-center gap-3">
+                <input type="hidden" name="productId" value="@Model.ProductId" />
+                <input type="number" name="quantity" value="1" min="1" max="@Model.StockQuantity" class="form-control" style="width:100px" />
+                <button type="submit" class="btn btn-dark px-4 py-2 fw-semibold">
+                    <i class="bi bi-bag-plus me-1"></i>Add to Cart
+                </button>
+            </form>
+        }
+        else
+        {
+            <button class="btn btn-secondary px-4 py-2" disabled>Out of Stock</button>
+        }
+    </div>
+</div>
+
+@if (related.Any())
+{
+    <div class="section-heading mt-5">
+        <h2>Related Products</h2>
+    </div>
+    <div class="row g-4">
+        @foreach (var p in related)
+        {
+            <div class="col-md-3">
+                <partial name="_ProductCard" model="p" />
+            </div>
+        }
+    </div>
+}

@@ -1,0 +1,52 @@
+@model EcommerceStore.Models.ContactMessage
+@{
+    ViewData["Title"] = "Contact Us";
+}
+
+<div class="row g-4">
+    <div class="col-md-5">
+        <h2 class="fw-bold mb-3">Get in Touch</h2>
+        <p class="text-muted">Have a question about an order, a product, or anything else? Send us a message and we'll respond within 24 hours.</p>
+
+        <div class="card-luxe p-4 mt-4">
+            <p class="mb-2"><i class="bi bi-envelope me-2 text-warning"></i>support@ecommercestore.com</p>
+            <p class="mb-2"><i class="bi bi-telephone me-2 text-warning"></i>+1 (555) 123-4567</p>
+            <p class="mb-0"><i class="bi bi-geo-alt me-2 text-warning"></i>123 Market Street, Suite 500</p>
+        </div>
+    </div>
+
+    <div class="col-md-7">
+        <div class="card-luxe p-4">
+            <form asp-controller="Home" asp-action="Contact" method="post" novalidate>
+                <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+
+                <div class="mb-3">
+                    <label asp-for="Name" class="form-label"></label>
+                    <input asp-for="Name" class="form-control" />
+                    <span asp-validation-for="Name" class="text-danger small"></span>
+                </div>
+                <div class="mb-3">
+                    <label asp-for="Email" class="form-label"></label>
+                    <input asp-for="Email" class="form-control" />
+                    <span asp-validation-for="Email" class="text-danger small"></span>
+                </div>
+                <div class="mb-3">
+                    <label asp-for="Subject" class="form-label"></label>
+                    <input asp-for="Subject" class="form-control" />
+                    <span asp-validation-for="Subject" class="text-danger small"></span>
+                </div>
+                <div class="mb-4">
+                    <label asp-for="Message" class="form-label"></label>
+                    <textarea asp-for="Message" class="form-control" rows="5"></textarea>
+                    <span asp-validation-for="Message" class="text-danger small"></span>
+                </div>
+
+                <button type="submit" class="btn btn-dark px-4">Send Message</button>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -1,0 +1,69 @@
+@model EcommerceStore.Models.Order
+@{
+    ViewData["Title"] = $"Order {Model.OrderNumber}";
+}
+
+<div class="row g-4">
+    <div class="col-lg-8">
+        <div class="admin-panel mb-4">
+            <div class="row mb-3">
+                <div class="col-md-4">
+                    <h6 class="fw-bold">Customer</h6>
+                    <p class="text-muted mb-0 small">@Model.FullName<br />@Model.Email<br />@Model.Phone</p>
+                </div>
+                <div class="col-md-4">
+                    <h6 class="fw-bold">Shipping Address</h6>
+                    <p class="text-muted mb-0 small">@Model.ShippingAddress<br />@Model.City, @Model.State @Model.PostalCode<br />@Model.Country</p>
+                </div>
+                <div class="col-md-4">
+                    <h6 class="fw-bold">Order Info</h6>
+                    <p class="text-muted mb-0 small">
+                        Date: @Model.OrderDate.ToString("MMM dd, yyyy HH:mm")<br />
+                        Payment: @Model.PaymentMethod<br />
+                        Payment Status: @Model.Payment?.Status
+                    </p>
+                </div>
+            </div>
+
+            <table class="table align-middle">
+                <thead><tr><th>Product</th><th>Qty</th><th>Price</th><th>Total</th></tr></thead>
+                <tbody>
+                    @foreach (var item in Model.OrderItems)
+                    {
+                        <tr>
+                            <td>@item.ProductName</td>
+                            <td>@item.Quantity</td>
+                            <td>$@item.UnitPrice.ToString("0.00")</td>
+                            <td>$@item.LineTotal.ToString("0.00")</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+
+            <div class="d-flex justify-content-end">
+                <div style="min-width:250px">
+                    <div class="d-flex justify-content-between mb-1"><span class="text-muted">Subtotal</span><span>$@Model.SubTotal.ToString("0.00")</span></div>
+                    <div class="d-flex justify-content-between mb-1"><span class="text-muted">Tax</span><span>$@Model.TaxAmount.ToString("0.00")</span></div>
+                    <div class="d-flex justify-content-between mb-1"><span class="text-muted">Shipping</span><span>$@Model.ShippingCharge.ToString("0.00")</span></div>
+                    <hr />
+                    <div class="d-flex justify-content-between fw-bold fs-5"><span>Total</span><span>$@Model.GrandTotal.ToString("0.00")</span></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-4">
+        <div class="admin-panel">
+            <h6 class="fw-bold mb-3">Update Order Status</h6>
+            <form asp-area="Admin" asp-controller="Orders" asp-action="UpdateStatus" asp-route-id="@Model.OrderId" method="post">
+                <select name="status" class="form-select mb-3">
+                    @foreach (var s in Enum.GetValues(typeof(EcommerceStore.Models.OrderStatus)))
+                    {
+                        <option value="@s" selected="@(Model.Status.ToString() == s.ToString())">@s</option>
+                    }
+                </select>
+                <button type="submit" class="btn btn-dark w-100">Update Status</button>
+            </form>
+        </div>
+    </div>
+</div>
