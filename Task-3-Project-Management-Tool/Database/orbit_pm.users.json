@@ -1,0 +1,85 @@
+[{
+  "_id": {
+    "$oid": "6a6529830f2e647f27d5ced8"
+  },
+  "name": "Maya Chen",
+  "email": "maya@orbit.local",
+  "password": "$2b$12$bkEO1wIeZ335WflJ9QGT/e8tbwCTfJaFpf0QGGr0afMLvEttJz/8u",
+  "initials": "MC",
+  "role": "Product designer",
+  "createdAt": {
+    "$date": "2026-07-25T21:24:19.161Z"
+  },
+  "updatedAt": {
+    "$date": "2026-07-25T21:24:19.161Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "6a663b10a37517fb2e92c989"
+  },
+  "name": "kashmala",
+  "email": "kashmala266@gmail.com",
+  "password": "$2b$12$BgqOS.nxqnbXDGI.8ROt/ujCGQ0vfXYYTlSSVwBbJuJaahQKvsXeW",
+  "initials": "K",
+  "role": "Member",
+  "createdAt": {
+    "$date": "2026-07-26T16:51:28.053Z"
+  },
+  "updatedAt": {
+    "$date": "2026-07-26T16:51:28.053Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "6a6684943d5d049e05c92687"
+  },
+  "name": "sara",
+  "email": "sara@gmail.com",
+  "password": "$2b$12$SMG.c8sEs3u1wnYjtWRm6O6qTTCKebzY3MtVJy5pduU/FYPxjm6ge",
+  "initials": "S",
+  "role": "Member",
+  "createdAt": {
+    "$date": "2026-07-26T22:05:08.340Z"
+  },
+  "updatedAt": {
+    "$date": "2026-07-26T22:05:08.340Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "6a6fbde73e36409a43dd9d9e"
+  },
+  "name": "hamza",
+  "email": "hamza@gmail.com",
+  "password": "$2b$12$4cxTRqkzPrbXA1NQpGRHgudZkbzCGXybYCNs5fPUZ4HST4U3jf6eG",
+  "initials": "H",
+  "role": "Member",
+  "createdAt": {
+    "$date": "2026-08-02T22:00:07.765Z"
+  },
+  "updatedAt": {
+    "$date": "2026-08-02T22:00:07.765Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "6a70ff6d789dc4c6667ba686"
+  },
+  "name": "rubaisha",
+  "email": "rubaisha@gmail.com",
+  "password": "$2b$12$ZW9K0AYVJg1bHwJbgezNaucCpejzdd46VmwhlNqmEEUibSOzqsY9.",
+  "initials": "R",
+  "role": "Member",
+  "createdAt": {
+    "$date": "2026-08-03T20:51:57.778Z"
+  },
+  "updatedAt": {
+    "$date": "2026-08-03T20:51:57.778Z"
+  },
+  "__v": 0
+}]

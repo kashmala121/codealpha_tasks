@@ -1,0 +1,191 @@
+[{
+  "_id": {
+    "$oid": "6a6529830f2e647f27d5ced9"
+  },
+  "name": "Website Redesign",
+  "emoji": "✦",
+  "color": "#7c5cff",
+  "due": "Jun 28",
+  "owner": {
+    "$oid": "6a6529830f2e647f27d5ced8"
+  },
+  "members": [
+    {
+      "$oid": "6a6529830f2e647f27d5ced8"
+    }
+  ],
+  "createdAt": {
+    "$date": "2026-07-25T21:24:19.173Z"
+  },
+  "updatedAt": {
+    "$date": "2026-07-25T21:24:19.173Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "6a652cb80f2e647f27d5cedc"
+  },
+  "name": "biology",
+  "emoji": "◆",
+  "color": "#6757d8",
+  "owner": {
+    "$oid": "6a6529830f2e647f27d5ced8"
+  },
+  "members": [
+    {
+      "$oid": "6a6529830f2e647f27d5ced8"
+    }
+  ],
+  "createdAt": {
+    "$date": "2026-07-25T21:38:00.866Z"
+  },
+  "updatedAt": {
+    "$date": "2026-07-25T21:38:00.866Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "6a6673889fb5e009587d1a51"
+  },
+  "name": "group project",
+  "emoji": "◆",
+  "color": "#6757d8",
+  "owner": {
+    "$oid": "6a663b10a37517fb2e92c989"
+  },
+  "members": [
+    {
+      "$oid": "6a663b10a37517fb2e92c989"
+    }
+  ],
+  "createdAt": {
+    "$date": "2026-07-26T20:52:24.345Z"
+  },
+  "updatedAt": {
+    "$date": "2026-07-26T20:52:24.345Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "6a66852a3d5d049e05c92688"
+  },
+  "name": "physics",
+  "emoji": "◆",
+  "color": "#6757d8",
+  "owner": {
+    "$oid": "6a6684943d5d049e05c92687"
+  },
+  "members": [
+    {
+      "$oid": "6a6684943d5d049e05c92687"
+    },
+    {
+      "$oid": "6a663b10a37517fb2e92c989"
+    }
+  ],
+  "createdAt": {
+    "$date": "2026-07-26T22:07:38.500Z"
+  },
+  "updatedAt": {
+    "$date": "2026-07-26T22:49:53.679Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "6a668c053d5d049e05c9268f"
+  },
+  "name": "maths",
+  "emoji": "◆",
+  "color": "#6757d8",
+  "owner": {
+    "$oid": "6a6684943d5d049e05c92687"
+  },
+  "members": [
+    {
+      "$oid": "6a6684943d5d049e05c92687"
+    }
+  ],
+  "createdAt": {
+    "$date": "2026-07-26T22:36:53.794Z"
+  },
+  "updatedAt": {
+    "$date": "2026-07-26T22:36:53.794Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "6a6fbe733e36409a43dd9da1"
+  },
+  "name": "Design Homepage UI",
+  "emoji": "◆",
+  "color": "#6757d8",
+  "owner": {
+    "$oid": "6a6fbde73e36409a43dd9d9e"
+  },
+  "members": [
+    {
+      "$oid": "6a6fbde73e36409a43dd9d9e"
+    },
+    {
+      "$oid": "6a663b10a37517fb2e92c989"
+    }
+  ],
+  "createdAt": {
+    "$date": "2026-08-02T22:02:27.313Z"
+  },
+  "updatedAt": {
+    "$date": "2026-08-03T21:07:18.286Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "6a70fbb2789dc4c6667ba682"
+  },
+  "name": "E-Commerce Platform Development",
+  "emoji": "◆",
+  "color": "#6757d8",
+  "owner": {
+    "$oid": "6a6fbde73e36409a43dd9d9e"
+  },
+  "members": [
+    {
+      "$oid": "6a6fbde73e36409a43dd9d9e"
+    }
+  ],
+  "createdAt": {
+    "$date": "2026-08-03T20:36:02.267Z"
+  },
+  "updatedAt": {
+    "$date": "2026-08-03T20:36:02.267Z"
+  },
+  "__v": 0
+},
+{
+  "_id": {
+    "$oid": "6a70fbeb789dc4c6667ba683"
+  },
+  "name": "School Management System",
+  "emoji": "◆",
+  "color": "#6757d8",
+  "owner": {
+    "$oid": "6a6fbde73e36409a43dd9d9e"
+  },
+  "members": [
+    {
+      "$oid": "6a6fbde73e36409a43dd9d9e"
+    }
+  ],
+  "createdAt": {
+    "$date": "2026-08-03T20:36:59.207Z"
+  },
+  "updatedAt": {
+    "$date": "2026-08-03T20:36:59.207Z"
+  },
+  "__v": 0
+}]
